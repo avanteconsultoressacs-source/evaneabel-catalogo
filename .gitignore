@@ -1,0 +1,9 @@
+# Excluir fotos crudas sin retocar y copias originales
+TOMADAS/
+assets/images/*-orig.jpg
+
+# Archivos de sistema y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="atelier">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evaneabel — Beauty Cosmetic | Catálogo &amp; Inventario Bóveda</title>
+  <meta name="description" content="Catálogo editorial interactivo y sistema de inventario en vivo para Evaneabel Beauty Cosmetic." />
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-app-mode="catalog">
+
+  <!-- Preloader Editorial -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <img src="assets/images/logo-emblem.png" alt="" class="preloader-emblem logo-light-only" />
+    <img src="assets/images/logo-emblem-light.png" alt="" class="preloader-emblem logo-dark-only" />
+    <div class="preloader-wordmark">Evaneabel</div>
+    <div class="preloader-line"></div>
+  </div>
+
+  <!-- Encabezado exclusivo para Impresión / PDF -->
+  <div class="print-only-header container">
+    <img src="assets/images/logo-full.png" alt="Evaneabel Beauty Cosmetic" />
+    <div style="text-align:right;">
+      <strong style="font-family:var(--font-display);font-size:1.35rem;">Reporte Editorial de Catálogo &amp; Inventario</strong>
+      <div id="print-date" style="font-size:0.8rem;color:#635E58;"></div>
+    </div>
+  </div>
+
+  <!-- Header Glassmorphic Sticky -->
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="Evaneabel Beauty Cosmetic Inicio">
+        <img src="assets/images/logo-full.png" alt="Evaneabel Beauty Cosmetic" class="brand-logo-img logo-light-only" />
+        <img src="assets/images/logo-full-light.png" alt="Evaneabel Beauty Cosmetic" class="brand-logo-img logo-dark-only" />
+      </a>
+
+      <nav class="header-nav" aria-label="Navegación principal">
+        <a href="#catalogo" class="nav-link">Colección</a>
+        <a href="#boveda-kpi" class="nav-link">Bóveda</a>
+        <a href="#filosofia" class="nav-link">Atelier</a>
+      </nav>
+
+      <div id="mode-switch" class="mode-switch" data-active="catalog" role="group" aria-label="Cambiar modo de aplicación">
+        <span class="mode-switch-thumb" aria-hidden="true"></span>
+        <button type="button" class="mode-btn is-active" data-set-mode="catalog">Catálogo</button>
+        <button type="button" class="mode-btn" data-set-mode="inventory">Inventario</button>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="btn-focus-search" class="icon-btn" title="Buscar (Ctrl+K)" aria-label="Buscar en el catálogo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+
+        <button type="button" id="btn-toggle-theme" class="icon-btn" title="Alternar ambiente Atelier / Nocturne" aria-label="Cambiar tema visual">
+          <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+          <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="display:none;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        </button>
+
+        <button type="button" id="btn-open-logs" class="icon-btn inv-only" title="Bitácora de movimientos" aria-label="Abrir bitácora de movimientos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>
+        </button>
+
+        <button type="button" id="btn-open-tray" class="tray-btn" aria-label="Abrir bandeja de selección">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+          <span class="tray-label">Bandeja</span>
+          <span id="tray-count" class="tray-count tabular">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Editorial Asimétrico -->
+    <section class="hero-section">
+      <div class="hero-aura" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="reveal is-visible">
+          <div class="hero-eyebrow">Colección Atelier &amp; Bóveda 2026</div>
+          <h1 class="hero-title">
+            Alta cosmética botánica, <em>curada</em> con precisión de atelier.
+          </h1>
+          <p class="hero-lead">
+            Explora nuestras fórmulas de cuidado facial, color mineral y rituales botánicos en un catálogo vivo conectado en tiempo real al inventario de Evaneabel.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#catalogo" class="btn btn-primary">Explorar Colección</a>
+            <button type="button" id="btn-hero-inventory" class="btn btn-secondary">
+              Gestionar Inventario
+            </button>
+          </div>
+          <div class="hero-mini-stats">
+            <div>
+              <div id="hero-stat-skus" class="mini-stat-val tabular">12</div>
+              <span class="mini-stat-label">Fórmulas Activas</span>
+            </div>
+            <div>
+              <div id="hero-stat-units" class="mini-stat-val tabular">149</div>
+              <span class="mini-stat-label">Piezas en Bóveda</span>
+            </div>
+            <div>
+              <div id="hero-stat-health" class="mini-stat-val tabular">67%</div>
+              <span class="mini-stat-label">Salud de Stock</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual-wrap reveal is-visible">
+          <div class="hero-arch-frame">
+            <img src="assets/images/hero-editorial.jpg" alt="Colección Evaneabel Beauty Cosmetic sobre piedra travertino" />
+          </div>
+          <div class="hero-floating-card">
+            <div class="floating-card-kicker">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>Bóveda en Vivo</span>
+            </div>
+            <div id="hero-vault-status" class="floating-card-title">Lote L26 Disponible</div>
+            <div id="hero-vault-sub" class="floating-card-meta tabular">4 líneas · Trazabilidad activa</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cinta Marquee Editorial -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">Formulación Botánica Pura</span>
+        <span class="marquee-item">Control de Bóveda en Tiempo Real</span>
+        <span class="marquee-item">Trazabilidad de Lote &amp; Vencimiento</span>
+        <span class="marquee-item">Vidrio Porcelánico Reciclable</span>
+        <span class="marquee-item">Pigmentos Minerales Sin Talco</span>
+        <span class="marquee-item">Edición de Pequeños Lotes</span>
+        <span class="marquee-item">Formulación Botánica Pura</span>
+        <span class="marquee-item">Control de Bóveda en Tiempo Real</span>
+        <span class="marquee-item">Trazabilidad de Lote &amp; Vencimiento</span>
+        <span class="marquee-item">Vidrio Porcelánico Reciclable</span>
+        <span class="marquee-item">Pigmentos Minerales Sin Talco</span>
+        <span class="marquee-item">Edición de Pequeños Lotes</span>
+      </div>
+    </div>
+
+    <!-- Panel KPIs de Inventario -->
+    <section id="boveda-kpi" class="kpi-section">
+      <div class="container">
+        <div class="kpi-grid reveal">
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Referencias (SKUs)</span>
+              <span id="kpi-skus-badge" class="kpi-badge">4 Líneas</span>
+            </div>
+            <div id="kpi-skus" class="kpi-value tabular">0</div>
+            <div id="kpi-skus-sub" class="kpi-sub">Fórmulas registradas en catálogo</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Existencias Totales</span>
+              <span id="kpi-health-badge" class="kpi-badge is-ok tabular">100%</span>
+            </div>
+            <div id="kpi-units" class="kpi-value tabular">0</div>
+            <div class="kpi-sub">Unidades disponibles para despacho</div>
+            <div class="kpi-progress" aria-hidden="true">
+              <div id="kpi-health-bar" class="kpi-progress-bar" style="width:0%"></div>
+            </div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Valoración Bóveda</span>
+              <span id="kpi-margin-badge" class="kpi-badge inv-only tabular">Margen 0%</span>
+            </div>
+            <div id="kpi-value" class="kpi-value tabular">S/ 0</div>
+            <div id="kpi-value-sub" class="kpi-sub">Valor total PVP del inventario</div>
+          </article>
+
+          <button type="button" id="kpi-alerts-btn" class="kpi-card kpi-card-clickable" title="Clic para filtrar productos con stock bajo o agotado">
+            <div class="kpi-top">
+              <span class="kpi-label">Alertas Reposición</span>
+              <span id="kpi-alert-pill" class="kpi-badge is-alert">Revisar</span>
+            </div>
+            <div id="kpi-alerts" class="kpi-value tabular">0</div>
+            <div id="kpi-alerts-sub" class="kpi-sub">Clic para filtrar prioridades</div>
+          </button>
+        </div>
+
+        <!-- Barra de Comandos de Inventario (Solo Modo Inventario) -->
+        <div class="inventory-command-bar">
+          <div class="cmd-left">
+            <div>
+              <div class="cmd-title">Consola de Bóveda Evaneabel</div>
+              <div class="cmd-meta">Edita existencias en tiempo real, registra nuevas fórmulas o exporta reportes para Excel.</div>
+            </div>
+          </div>
+          <div class="cmd-actions">
+            <button type="button" id="btn-new-product" class="btn btn-primary btn-sm">+ Nueva Fórmula</button>
+            <button type="button" id="btn-export-csv" class="btn btn-secondary btn-sm">Exportar Excel (CSV)</button>
+            <button type="button" id="btn-export-json" class="btn btn-ghost btn-sm">Respaldo JSON</button>
+            <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+              Importar JSON
+              <input type="file" id="input-import-json" accept="application/json,.json" hidden />
+            </label>
+            <button type="button" id="btn-open-logs-bar" class="btn btn-ghost btn-sm">Bitácora</button>
+            <button type="button" id="btn-reset-demo" class="btn btn-ghost btn-sm" title="Restaurar los 12 productos iniciales">Restaurar Demo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barra Sticky de Filtros y Control -->
+    <div id="catalogo" class="toolbar-wrap">
+      <div class="container">
+        <div class="toolbar-grid">
+          <div id="category-pills" class="filter-pills" role="tablist" aria-label="Filtrar por categoría"></div>
+
+          <div class="toolbar-right">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="search-input" type="search" class="search-input" placeholder="Buscar nombre, SKU, lote o activo..." autocomplete="off" />
+              <button type="button" id="btn-clear-search" class="search-clear" aria-label="Limpiar búsqueda">✕</button>
+            </div>
+
+            <select id="sort-select" class="select-control" aria-label="Ordenar productos">
+              <option value="featured">Curaduría Atelier</option>
+              <option value="name-asc">Nombre (A–Z)</option>
+              <option value="price-desc">Precio: Mayor a Menor</option>
+              <option value="price-asc">Precio: Menor a Mayor</option>
+              <option value="stock-asc">Stock: Menor primero (Prioridad)</option>
+              <option value="stock-desc">Stock: Mayor primero</option>
+            </select>
+
+            <div class="view-toggle" role="group" aria-label="Cambiar formato de vista">
+              <button type="button" id="view-editorial-btn" class="view-btn is-active" data-set-view="editorial">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="8" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                Editorial
+              </button>
+              <button type="button" id="view-vault-btn" class="view-btn" data-set-view="vault">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                Tabla Bóveda
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="subfilter-row">
+          <div class="subfilter-left">
+            <div id="type-pills" class="status-pills inv-only" role="group" aria-label="Filtrar por tipo de ítem">
+              <button type="button" class="status-pill is-active" data-item-type="all">Todos</button>
+              <button type="button" class="status-pill" data-item-type="producto">Productos</button>
+              <button type="button" class="status-pill" data-item-type="regalo">Regalos</button>
+            </div>
+            <span class="pill-divider inv-only" aria-hidden="true"></span>
+            <div id="status-pills" class="status-pills" role="group" aria-label="Filtrar por estado de stock">
+              <button type="button" class="status-pill is-active" data-status="all">Todos los estados</button>
+              <button type="button" class="status-pill" data-status="disponible">Disponible</button>
+              <button type="button" class="status-pill" data-status="bajo">Stock Bajo</button>
+              <button type="button" class="status-pill" data-status="agotado">Agotado</button>
+              <button type="button" class="status-pill" data-status="alertas">Solo Alertas</button>
+            </div>
+          </div>
+          <div id="results-meta" class="results-meta tabular">Mostrando 12 de 12 fórmulas</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contenedor Principal del Catálogo / Inventario -->
+    <section class="catalog-section">
+      <div class="container">
+        <div id="catalog-container"></div>
+      </div>
+    </section>
+
+    <!-- Filosofía del Atelier -->
+    <section id="filosofia" class="philosophy-section">
+      <div class="container">
+        <div class="philosophy-header reveal">
+          <img src="assets/images/logo-emblem.png" alt="Emblema Evaneabel" class="philosophy-emblem logo-light-only" />
+          <img src="assets/images/logo-emblem-light.png" alt="Emblema Evaneabel" class="philosophy-emblem logo-dark-only" />
+          <h2 class="section-title">La Filosofía del Atelier Evaneabel</h2>
+          <p class="section-desc">
+            Cada envase une pureza botánica, transparencia de lote y una experiencia sensorial pensada para durar.
+          </p>
+        </div>
+
+        <div class="pillars-grid reveal">
+          <article class="pillar-card">
+            <div class="pillar-num">01 · Pureza</div>
+            <h3 class="pillar-title">Activos Prensados en Frío</h3>
+            <p class="pillar-text">
+              Seleccionamos aceites vegetales, hidrolatos florales y péptidos biomiméticos libres de siliconas pesadas, aceites minerales o talco.
+            </p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-num">02 · Trazabilidad</div>
+            <h3 class="pillar-title">Bóveda de Pequeños Lotes</h3>
+            <p class="pillar-text">
+              Cada referencia cuenta con código SKU único, ubicación de almacenamiento, fecha de caducidad verificada y control vivo de reposición.
+            </p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-num">03 · Rituales</div>
+            <h3 class="pillar-title">Clientela &amp; Curaduría</h3>
+            <p class="pillar-text">
+              Prepara selecciones personalizadas en la bandeja de pedido, exporta cotizaciones editoriales por WhatsApp o imprime fichas limpias en PDF.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/images/logo-full.png" alt="Evaneabel Beauty Cosmetic" class="footer-logo logo-light-only" />
+        <img src="assets/images/logo-full-light.png" alt="Evaneabel Beauty Cosmetic" class="footer-logo logo-dark-only" />
+        <p class="footer-note">
+          Catálogo interactivo &amp; Bóveda de inventario local. Tus ediciones se guardan automáticamente en este navegador.
+        </p>
+      </div>
+      <div class="footer-shortcuts">
+        <span><kbd class="kbd">Ctrl+K</kbd> Buscar</span>
+        <span><kbd class="kbd">M</kbd> Catálogo / Inventario</span>
+        <span><kbd class="kbd">Esc</kbd> Cerrar panel</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop común -->
+  <div id="backdrop" class="backdrop" aria-hidden="true"></div>
+
+  <!-- Drawer: Ficha de Producto (Atelier) -->
+  <aside id="detail-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="detail-drawer-title">
+    <div class="drawer-header">
+      <h2 id="detail-drawer-title" class="drawer-title">Ficha de Atelier</h2>
+      <button type="button" class="icon-btn" data-close-drawers aria-label="Cerrar ficha">✕</button>
+    </div>
+    <div id="detail-drawer-body" class="drawer-body"></div>
+    <div id="detail-drawer-footer" class="drawer-footer"></div>
+  </aside>
+
+  <!-- Drawer: Bandeja de Pedido / Cotización -->
+  <aside id="tray-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="tray-drawer-title">
+    <div class="drawer-header">
+      <h2 id="tray-drawer-title" class="drawer-title">Bandeja de Selección</h2>
+      <button type="button" class="icon-btn" data-close-drawers aria-label="Cerrar bandeja">✕</button>
+    </div>
+    <div id="tray-drawer-body" class="drawer-body"></div>
+    <div id="tray-drawer-footer" class="drawer-footer"></div>
+  </aside>
+
+  <!-- Drawer: Bitácora de Movimientos -->
+  <aside id="logs-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="logs-drawer-title">
+    <div class="drawer-header">
+      <h2 id="logs-drawer-title" class="drawer-title">Bitácora de Bóveda</h2>
+      <button type="button" class="icon-btn" data-close-drawers aria-label="Cerrar bitácora">✕</button>
+    </div>
+    <div id="logs-drawer-body" class="drawer-body"></div>
+    <div class="drawer-footer" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+      <span style="font-size:0.78rem;color:var(--ink-muted);">Últimos 250 movimientos</span>
+      <button type="button" id="btn-clear-logs" class="btn btn-ghost btn-sm">Limpiar historial</button>
+    </div>
+  </aside>
+
+  <!-- Modal: Crear / Editar Fórmula -->
+  <div id="product-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="drawer-header">
+        <h2 id="modal-title" class="drawer-title">Nueva Fórmula</h2>
+        <button type="button" id="btn-close-modal" class="icon-btn" aria-label="Cerrar formulario">✕</button>
+      </div>
+      <form id="product-form" class="drawer-body">
+        <input type="hidden" id="f-id" />
+        <div class="form-grid">
+          <div class="form-full">
+            <span class="field-label">Fotografía de Producto</span>
+            <div class="upload-zone">
+              <img id="f-img-preview" src="assets/images/prod-serum.jpg" alt="Vista previa" class="upload-preview" />
+              <div style="flex:1;min-width:0;">
+                <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                  <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                    Subir foto propia
+                    <input type="file" id="f-img-file" accept="image/*" hidden />
+                  </label>
+                  <span style="font-size:0.75rem;color:var(--ink-muted);">o elige una del estudio:</span>
+                </div>
+                <div id="f-preset-gallery" class="preset-strip"></div>
+              </div>
+            </div>
+            <input type="hidden" id="f-image" value="assets/images/prod-serum.jpg" />
+          </div>
+
+          <div>
+            <label for="f-name" class="field-label">Nombre del Producto *</label>
+            <input id="f-name" type="text" class="field-input" required placeholder="Ej. Élixire Doré Botánico" />
+          </div>
+
+          <div>
+            <label for="f-sku" class="field-label">Código SKU *</label>
+            <input id="f-sku" type="text" class="field-input" required placeholder="EVB-FAC-013" />
+          </div>
+
+          <div class="form-full">
+            <label for="f-subtitle" class="field-label">Subtítulo Editorial *</label>
+            <input id="f-subtitle" type="text" class="field-input" required placeholder="Breve descripción sensorial en una línea" />
+          </div>
+
+          <div>
+            <label for="f-scope" class="field-label">Visibilidad</label>
+            <select id="f-scope" class="field-select">
+              <option value="inventory">Solo Inventario (Bóveda)</option>
+              <option value="catalog">Catálogo Público</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="f-itemType" class="field-label">Tipo de Ítem</label>
+            <select id="f-itemType" class="field-select">
+              <option value="producto">Producto de Venta</option>
+              <option value="regalo">Regalo / Obsequio VIP</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="f-category" class="field-label">Categoría</label>
+            <select id="f-category" class="field-select"></select>
+          </div>
+
+          <div>
+            <label for="f-collection" class="field-label">Colección / Marca</label>
+            <input id="f-collection" type="text" class="field-input" placeholder="Frezyderm Derma" />
+          </div>
+
+          <div>
+            <label for="f-volume" class="field-label">Contenido / Volumen</label>
+            <input id="f-volume" type="text" class="field-input" placeholder="30 ml" />
+          </div>
+
+          <div>
+            <label for="f-badge" class="field-label">Etiqueta Destacada</label>
+            <select id="f-badge" class="field-select">
+              <option value="">Sin etiqueta</option>
+              <option value="Nuevo">Nuevo</option>
+              <option value="Bestseller">Bestseller</option>
+              <option value="Edición Limitada">Edición Limitada</option>
+              <option value="Estudio Listo">Estudio Listo</option>
+              <option value="Regalo">Regalo</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="f-price" class="field-label">Precio Venta PVP (S/) *</label>
+            <input id="f-price" type="number" min="0" step="0.50" class="field-input" required />
+          </div>
+
+          <div>
+            <label for="f-cost" class="field-label">Costo Unitario (S/)</label>
+            <input id="f-cost" type="number" min="0" step="0.50" class="field-input" />
+          </div>
+
+          <div>
+            <label for="f-stock" class="field-label">Stock Actual (Uds) *</label>
+            <input id="f-stock" type="number" min="0" step="1" class="field-input" required />
+          </div>
+
+          <div>
+            <label for="f-minStock" class="field-label">Stock Mínimo (Alerta)</label>
+            <input id="f-minStock" type="number" min="1" step="1" class="field-input" value="5" />
+          </div>
+
+          <div>
+            <label for="f-batch" class="field-label">Número de Lote</label>
+            <input id="f-batch" type="text" class="field-input" placeholder="L26-06A" />
+          </div>
+
+          <div>
+            <label for="f-expiry" class="field-label">Vencimiento (AAAA-MM)</label>
+            <input id="f-expiry" type="text" class="field-input" placeholder="2028-12" />
+          </div>
+
+          <div>
+            <label for="f-location" class="field-label">Ubicación en Bóveda</label>
+            <input id="f-location" type="text" class="field-input" placeholder="Bóveda A-01" />
+          </div>
+
+          <div>
+            <label for="f-shades" class="field-label">Tonos (Nombre:#HEX, separados por coma)</label>
+            <input id="f-shades" type="text" class="field-input" placeholder="Néctar Rosé:#D9A19B, Pétalo Nude:#DFB9AB" />
+          </div>
+
+          <div class="form-full">
+            <label for="f-ingredients" class="field-label">Activos Botánicos (separados por coma)</label>
+            <input id="f-ingredients" type="text" class="field-input" placeholder="Escualano de Oliva, Rosa Mosqueta, Vitamina E" />
+          </div>
+
+          <div class="form-full">
+            <label for="f-description" class="field-label">Descripción Completa</label>
+            <textarea id="f-description" rows="3" class="field-textarea" placeholder="Beneficios, textura y formulación..."></textarea>
+          </div>
+
+          <div class="form-full">
+            <label for="f-ritual" class="field-label">Ritual de Aplicación</label>
+            <textarea id="f-ritual" rows="2" class="field-textarea" placeholder="Modo de empleo paso a paso..."></textarea>
+          </div>
+        </div>
+      </form>
+      <div class="drawer-footer" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <button type="button" id="btn-delete-product" class="btn btn-danger btn-sm" style="display:none;">Eliminar Fórmula</button>
+        <div style="display:flex;gap:10px;margin-left:auto;">
+          <button type="button" id="btn-cancel-modal" class="btn btn-ghost btn-sm">Cancelar</button>
+          <button type="submit" form="product-form" class="btn btn-primary btn-sm">Guardar en Inventario</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor de Notificaciones Toast -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

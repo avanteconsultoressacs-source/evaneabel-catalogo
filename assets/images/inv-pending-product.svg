@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1100" width="880" height="1100">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDF9F0" />
+      <stop offset="55%" stop-color="#F8F2E7" />
+      <stop offset="100%" stop-color="#F0E6D6" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="44%" r="46%">
+      <stop offset="0%" stop-color="#FFFEFB" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#FDF9F0" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="plinth" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EFE6D8" />
+      <stop offset="100%" stop-color="#E2D5C2" />
+    </linearGradient>
+  </defs>
+
+  <rect width="880" height="1100" fill="url(#bgGrad)" />
+  <circle cx="440" cy="480" r="360" fill="url(#glow)" />
+
+  <!-- Editorial Arch Frame -->
+  <path d="M 170 860 L 170 430 A 270 270 0 0 1 710 430 L 710 860 Z"
+        fill="none" stroke="#DEC2AC" stroke-width="1.6" opacity="0.85" />
+  <path d="M 192 842 L 192 435 A 248 248 0 0 1 688 435 L 688 842 Z"
+        fill="none" stroke="#B58D70" stroke-width="0.9" stroke-dasharray="4 7" opacity="0.45" />
+
+  <!-- Minimalist Travertine Plinth -->
+  <rect x="240" y="748" width="400" height="44" rx="6" fill="url(#plinth)" stroke="#D4C4AE" stroke-width="1" />
+  <rect x="256" y="792" width="368" height="12" rx="4" fill="#CFC0AA" opacity="0.45" />
+
+  <!-- Minimalist Botanical Vessel Silhouette -->
+  <g transform="translate(440, 480)" stroke="#B58D70" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="-56" y="-88" width="112" height="196" rx="14" stroke-width="1.7" fill="#FFFEFB" fill-opacity="0.65" />
+    <rect x="-26" y="-122" width="52" height="34" rx="6" stroke-width="1.6" fill="#DEC2AC" fill-opacity="0.28" />
+    <line x1="-28" y1="-22" x2="28" y2="-22" stroke-width="1.1" opacity="0.65" />
+    <line x1="-18" y1="-4" x2="18" y2="-4" stroke-width="1.1" opacity="0.45" />
+    <!-- Subtle Laurel Sprig -->
+    <path d="M 74 96 Q 92 40 76 -10" stroke-width="1.2" opacity="0.7" />
+    <ellipse cx="88" cy="54" rx="7" ry="3.5" transform="rotate(-32 88 54)" fill="#DEC2AC" fill-opacity="0.35" stroke-width="1" />
+    <ellipse cx="70" cy="24" rx="7" ry="3.5" transform="rotate(28 70 24)" fill="#DEC2AC" fill-opacity="0.35" stroke-width="1" />
+    <ellipse cx="86" cy="2" rx="6.5" ry="3" transform="rotate(-25 86 2)" fill="#DEC2AC" fill-opacity="0.35" stroke-width="1" />
+  </g>
+
+  <!-- Quiet Luxury Typography -->
+  <g text-anchor="middle" fill="#8C674B" font-family="Georgia, 'Times New Roman', serif">
+    <text x="440" y="655" font-size="18" letter-spacing="6" opacity="0.9">EVANEABEL · BÓVEDA</text>
+  </g>
+  <g text-anchor="middle" fill="#635E58" font-family="'Segoe UI', Arial, sans-serif">
+    <text x="440" y="692" font-size="21" font-weight="500" letter-spacing="0.5">Fotografía de estudio pendiente</text>
+    <text x="440" y="722" font-size="15" fill="#8E877E" letter-spacing="1.5">RETOQUE NANO BANANA EN COLA</text>
+  </g>
+</svg>

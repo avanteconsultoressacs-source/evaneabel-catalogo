@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 1100" width="880" height="1100">
+  <defs>
+    <linearGradient id="bgGift" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDF9F0" />
+      <stop offset="55%" stop-color="#FAF1E8" />
+      <stop offset="100%" stop-color="#F2E2D4" />
+    </linearGradient>
+    <radialGradient id="glowGift" cx="50%" cy="44%" r="46%">
+      <stop offset="0%" stop-color="#FFFEFB" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#FDF9F0" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="plinthGift" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EFE4D7" />
+      <stop offset="100%" stop-color="#DFCEBB" />
+    </linearGradient>
+  </defs>
+
+  <rect width="880" height="1100" fill="url(#bgGift)" />
+  <circle cx="440" cy="480" r="360" fill="url(#glowGift)" />
+
+  <!-- Editorial Arch Frame -->
+  <path d="M 170 860 L 170 430 A 270 270 0 0 1 710 430 L 710 860 Z"
+        fill="none" stroke="#DEC2AC" stroke-width="1.8" opacity="0.92" />
+  <path d="M 192 842 L 192 435 A 248 248 0 0 1 688 435 L 688 842 Z"
+        fill="none" stroke="#B58D70" stroke-width="0.9" stroke-dasharray="4 7" opacity="0.45" />
+
+  <!-- Minimalist Travertine Plinth -->
+  <rect x="240" y="748" width="400" height="44" rx="6" fill="url(#plinthGift)" stroke="#D4C0AA" stroke-width="1" />
+  <rect x="256" y="792" width="368" height="12" rx="4" fill="#CCB7A0" opacity="0.45" />
+
+  <!-- Minimalist Gift Box & Ribbon Illustration -->
+  <g transform="translate(440, 488)" stroke="#B58D70" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="-78" y="-44" width="156" height="132" rx="10" stroke-width="1.7" fill="#FFFEFB" fill-opacity="0.72" />
+    <rect x="-86" y="-76" width="172" height="34" rx="7" stroke-width="1.7" fill="#DEC2AC" fill-opacity="0.22" />
+    <line x1="0" y1="-76" x2="0" y2="88" stroke-width="1.6" />
+    <!-- Delicate Bow -->
+    <path d="M 0 -76 C -26 -112, -56 -96, -24 -76 Z" fill="#DEC2AC" fill-opacity="0.35" stroke-width="1.5" />
+    <path d="M 0 -76 C 26 -112, 56 -96, 24 -76 Z" fill="#DEC2AC" fill-opacity="0.35" stroke-width="1.5" />
+  </g>
+
+  <!-- Quiet Luxury Typography -->
+  <g text-anchor="middle" fill="#8C674B" font-family="Georgia, 'Times New Roman', serif">
+    <text x="440" y="655" font-size="18" letter-spacing="6" opacity="0.95">OBSEQUIO VIP · BÓVEDA</text>
+  </g>
+  <g text-anchor="middle" fill="#635E58" font-family="'Segoe UI', Arial, sans-serif">
+    <text x="440" y="692" font-size="21" font-weight="500" letter-spacing="0.5">Fotografía de estudio pendiente</text>
+    <text x="440" y="722" font-size="15" fill="#8E877E" letter-spacing="1.5">RETOQUE NANO BANANA EN COLA</text>
+  </g>
+</svg>
