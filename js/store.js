@@ -14,7 +14,7 @@
     SEED_VER: 'evaneabel_seed_ver_v1'
   };
 
-  var CURRENT_SEED_VERSION = '2026.2';
+  var CURRENT_SEED_VERSION = '2026.3';
 
   function clone(obj) {
     return JSON.parse(JSON.stringify(obj));
@@ -88,7 +88,7 @@
       location: String(raw.location || 'Bóveda A-01').trim(),
       badge: String(raw.badge || '').trim(),
       featured: Boolean(raw.featured),
-      image: String(raw.image || (itemType === 'regalo' ? 'assets/images/inv-pending-gift.svg' : 'assets/images/prod-serum.jpg')).trim(),
+      image: String(raw.image || (itemType === 'regalo' ? 'assets/images/inv-gift-roller.jpg' : 'assets/images/prod-serum.jpg')).trim(),
       shades: Array.isArray(raw.shades) ? raw.shades.filter(function (s) { return s && s.name; }) : [],
       description: String(raw.description || '').trim(),
       ingredients: Array.isArray(raw.ingredients)

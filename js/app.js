@@ -895,7 +895,7 @@
     } else {
       var defaultScope = state.appMode === 'inventory' ? 'inventory' : 'catalog';
       var defaultCat = defaultScope === 'inventory' ? 'Sérums' : 'Cuidado Facial';
-      var defaultImg = defaultScope === 'inventory' ? 'assets/images/inv-pending-product.svg' : 'assets/images/prod-serum.jpg';
+      var defaultImg = defaultScope === 'inventory' ? 'assets/images/inv-demakeup.jpg' : 'assets/images/prod-serum.jpg';
       $('f-id').value = '';
       $('f-scope').value = defaultScope;
       $('f-itemType').value = 'producto';
@@ -1276,9 +1276,9 @@
         if (!$('f-id').value) {
           $('f-price').value = '0';
           $('f-badge').value = 'Regalo';
-          $('f-image').value = 'assets/images/inv-pending-gift.svg';
-          $('f-img-preview').src = 'assets/images/inv-pending-gift.svg';
-          renderPresetGallery('assets/images/inv-pending-gift.svg');
+          $('f-image').value = 'assets/images/inv-gift-roller.jpg';
+          $('f-img-preview').src = 'assets/images/inv-gift-roller.jpg';
+          renderPresetGallery('assets/images/inv-gift-roller.jpg');
         }
       }
       if (!$('f-id').value) {
@@ -1339,7 +1339,7 @@
         expiry: $('f-expiry').value.trim() || '2028-12',
         location: $('f-location').value.trim() || 'Bóveda A-01',
         featured: existing ? existing.featured : true,
-        image: $('f-image').value || 'assets/images/inv-pending-product.svg',
+        image: $('f-image').value || 'assets/images/inv-demakeup.jpg',
         shades: parseShadesInput($('f-shades').value),
         ingredients: $('f-ingredients').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean),
         description: $('f-description').value.trim(),
