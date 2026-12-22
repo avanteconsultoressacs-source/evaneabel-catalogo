@@ -14,7 +14,7 @@
     SEED_VER: 'evaneabel_seed_ver_v1'
   };
 
-  var CURRENT_SEED_VERSION = '2026.3';
+  var CURRENT_SEED_VERSION = '2026.4';
 
   function clone(obj) {
     return JSON.parse(JSON.stringify(obj));
@@ -517,6 +517,8 @@
         'Sérums': 'SER',
         'Cremas Faciales': 'CRM',
         'Limpieza & Solar': 'SOL',
+        'Ojos': 'OJO',
+        'Accesorios': 'ACC',
         'Ojos & Accesorios': 'ACC',
         'Regalos': 'REG'
       };
