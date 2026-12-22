@@ -95,15 +95,15 @@
           <div class="hero-mini-stats">
             <div>
               <div id="hero-stat-skus" class="mini-stat-val tabular">48</div>
-              <span class="mini-stat-label">Fórmulas Activas</span>
+              <span id="hero-stat-skus-label" class="mini-stat-label">Fórmulas Oficiales</span>
             </div>
             <div>
-              <div id="hero-stat-units" class="mini-stat-val tabular">480</div>
-              <span class="mini-stat-label">Piezas en Catálogo</span>
+              <div id="hero-stat-units" class="mini-stat-val tabular">12</div>
+              <span id="hero-stat-units-label" class="mini-stat-label">Líneas Frezyderm</span>
             </div>
             <div>
-              <div id="hero-stat-health" class="mini-stat-val tabular">100%</div>
-              <span class="mini-stat-label">Salud de Stock</span>
+              <div id="hero-stat-health" class="mini-stat-val tabular">9</div>
+              <span id="hero-stat-health-label" class="mini-stat-label">Entrega Inmediata</span>
             </div>
           </div>
         </div>
@@ -115,10 +115,10 @@
           <div class="hero-floating-card">
             <div class="floating-card-kicker">
               <span class="live-dot" aria-hidden="true"></span>
-              <span>Bóveda en Vivo</span>
+              <span id="hero-floating-kicker">Catálogo Oficial 2026</span>
             </div>
-            <div id="hero-vault-status" class="floating-card-title">Línea Frezyderm 2026</div>
-            <div id="hero-vault-sub" class="floating-card-meta tabular">12 líneas · PVP inc. IGV (S/)</div>
+            <div id="hero-vault-status" class="floating-card-title">Frezyderm · 12 Líneas</div>
+            <div id="hero-vault-sub" class="floating-card-meta tabular">48 fórmulas · PVP inc. IGV (S/)</div>
           </div>
         </div>
       </div>
@@ -127,25 +127,63 @@
     <!-- Cinta Marquee Editorial -->
     <div class="marquee-band" aria-hidden="true">
       <div class="marquee-track">
-        <span class="marquee-item">Formulación Botánica Pura</span>
-        <span class="marquee-item">Control de Bóveda en Tiempo Real</span>
-        <span class="marquee-item">Trazabilidad de Lote &amp; Vencimiento</span>
-        <span class="marquee-item">Vidrio Porcelánico Reciclable</span>
-        <span class="marquee-item">Pigmentos Minerales Sin Talco</span>
-        <span class="marquee-item">Edición de Pequeños Lotes</span>
-        <span class="marquee-item">Formulación Botánica Pura</span>
-        <span class="marquee-item">Control de Bóveda en Tiempo Real</span>
-        <span class="marquee-item">Trazabilidad de Lote &amp; Vencimiento</span>
-        <span class="marquee-item">Vidrio Porcelánico Reciclable</span>
-        <span class="marquee-item">Pigmentos Minerales Sin Talco</span>
-        <span class="marquee-item">Edición de Pequeños Lotes</span>
+        <span class="marquee-item">Dermocosmética Griega Frezyderm</span>
+        <span class="marquee-item">Tecnología Second Skin Velvet</span>
+        <span class="marquee-item">Precios Oficiales PVP 2026 (S/)</span>
+        <span class="marquee-item">12 Líneas Dermatológicas</span>
+        <span class="marquee-item">Asesoría Personalizada Evaneabel</span>
+        <span class="marquee-item">Cotización Directa por WhatsApp</span>
+        <span class="marquee-item">Dermocosmética Griega Frezyderm</span>
+        <span class="marquee-item">Tecnología Second Skin Velvet</span>
+        <span class="marquee-item">Precios Oficiales PVP 2026 (S/)</span>
+        <span class="marquee-item">12 Líneas Dermatológicas</span>
+        <span class="marquee-item">Asesoría Personalizada Evaneabel</span>
+        <span class="marquee-item">Cotización Directa por WhatsApp</span>
       </div>
     </div>
 
-    <!-- Panel KPIs de Inventario -->
+    <!-- Panel KPIs (Comercial en Catálogo / Bóveda en Inventario) -->
     <section id="boveda-kpi" class="kpi-section">
       <div class="container">
-        <div class="kpi-grid reveal">
+        <div class="kpi-grid catalog-only reveal">
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Catálogo Oficial</span>
+              <span class="kpi-badge">12 Líneas</span>
+            </div>
+            <div id="cat-kpi-count" class="kpi-value tabular">48</div>
+            <div class="kpi-sub">Fórmulas oficiales Frezyderm 2026</div>
+          </article>
+
+          <button type="button" id="cat-kpi-immediate-btn" class="kpi-card kpi-card-clickable" title="Clic para filtrar productos con entrega inmediata">
+            <div class="kpi-top">
+              <span class="kpi-label">Entrega Inmediata</span>
+              <span class="kpi-badge is-ok">En Stock Hoy</span>
+            </div>
+            <div id="cat-kpi-immediate" class="kpi-value tabular">9</div>
+            <div class="kpi-sub">Clic para ver stock físico disponible</div>
+          </button>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Precios Oficiales</span>
+              <span class="kpi-badge">PVP Inc. IGV</span>
+            </div>
+            <div class="kpi-value tabular" style="font-size:clamp(1.45rem,2.1vw,1.95rem);">S/ 74.90 – S/ 460</div>
+            <div class="kpi-sub">Lista oficial 2026 en Soles Peruanos</div>
+          </article>
+
+          <button type="button" id="cat-kpi-tray-btn" class="kpi-card kpi-card-clickable" title="Abrir tu bandeja para cotizar por WhatsApp">
+            <div class="kpi-top">
+              <span class="kpi-label">Pedido Directo</span>
+              <span class="kpi-badge">WhatsApp</span>
+            </div>
+            <div class="kpi-value">Cotizar</div>
+            <div class="kpi-sub">Arma tu bandeja y consulta al instante</div>
+          </button>
+        </div>
+
+        <div class="kpi-grid inv-only reveal">
           <article class="kpi-card">
             <div class="kpi-top">
               <span class="kpi-label">Referencias (SKUs)</span>
@@ -252,7 +290,12 @@
               <button type="button" class="status-pill" data-item-type="regalo">Regalos</button>
             </div>
             <span class="pill-divider inv-only" aria-hidden="true"></span>
-            <div id="status-pills" class="status-pills" role="group" aria-label="Filtrar por estado de stock">
+            <div id="catalog-avail-pills" class="status-pills catalog-only" role="group" aria-label="Filtrar por disponibilidad">
+              <button type="button" class="status-pill is-active" data-avail="all">Todos</button>
+              <button type="button" class="status-pill" data-avail="inmediata">Entrega inmediata</button>
+              <button type="button" class="status-pill" data-avail="pedido">Bajo pedido</button>
+            </div>
+            <div id="status-pills" class="status-pills inv-only" role="group" aria-label="Filtrar por estado de stock">
               <button type="button" class="status-pill is-active" data-status="all">Todos los estados</button>
               <button type="button" class="status-pill" data-status="disponible">Disponible</button>
               <button type="button" class="status-pill" data-status="bajo">Stock Bajo</button>
@@ -278,32 +321,32 @@
         <div class="philosophy-header reveal">
           <img src="assets/images/logo-emblem.png" alt="Emblema Evaneabel" class="philosophy-emblem logo-light-only" />
           <img src="assets/images/logo-emblem-light.png" alt="Emblema Evaneabel" class="philosophy-emblem logo-dark-only" />
-          <h2 class="section-title">La Filosofía del Atelier Evaneabel</h2>
+          <h2 class="section-title">La Experiencia Evaneabel</h2>
           <p class="section-desc">
-            Cada envase une pureza botánica, transparencia de lote y una experiencia sensorial pensada para durar.
+            Dermocosmética de precisión, asesoría cercana y una curaduría pensada para el cuidado real de tu piel.
           </p>
         </div>
 
         <div class="pillars-grid reveal">
           <article class="pillar-card">
-            <div class="pillar-num">01 · Pureza</div>
-            <h3 class="pillar-title">Activos Prensados en Frío</h3>
+            <div class="pillar-num">01 · Autenticidad</div>
+            <h3 class="pillar-title">Dermocosmética Original</h3>
             <p class="pillar-text">
-              Seleccionamos aceites vegetales, hidrolatos florales y péptidos biomiméticos libres de siliconas pesadas, aceites minerales o talco.
+              Trabajamos con la línea oficial Frezyderm (Atenas, Grecia), fórmulas dermatológicamente testadas y precios oficiales PVP 2026 en Soles.
             </p>
           </article>
           <article class="pillar-card">
-            <div class="pillar-num">02 · Trazabilidad</div>
-            <h3 class="pillar-title">Bóveda de Pequeños Lotes</h3>
+            <div class="pillar-num">02 · Curaduría</div>
+            <h3 class="pillar-title">Rutina a tu Medida</h3>
             <p class="pillar-text">
-              Cada referencia cuenta con código SKU único, ubicación de almacenamiento, fecha de caducidad verificada y control vivo de reposición.
+              12 líneas especializadas en protección solar Velvet, acné, antiedad, sérums concentrados, manchas, capilares, bebé y la gama Diamond.
             </p>
           </article>
           <article class="pillar-card">
-            <div class="pillar-num">03 · Rituales</div>
-            <h3 class="pillar-title">Clientela &amp; Curaduría</h3>
+            <div class="pillar-num">03 · Experiencia</div>
+            <h3 class="pillar-title">Atención &amp; Detalles VIP</h3>
             <p class="pillar-text">
-              Prepara selecciones personalizadas en la bandeja de pedido, exporta cotizaciones editoriales por WhatsApp o imprime fichas limpias en PDF.
+              Arma tu selección en la bandeja, envía tu cotización directa por WhatsApp y recibe entrega cuidada con detalles exclusivos Evaneabel.
             </p>
           </article>
         </div>
@@ -317,11 +360,14 @@
       <div class="footer-brand">
         <img src="assets/images/logo-full.png" alt="Evaneabel Beauty Cosmetic" class="footer-logo logo-light-only" />
         <img src="assets/images/logo-full-light.png" alt="Evaneabel Beauty Cosmetic" class="footer-logo logo-dark-only" />
-        <p class="footer-note">
+        <p class="footer-note catalog-only">
+          Evaneabel Beauty Cosmetic · Curaduría dermocosmética oficial Frezyderm en Perú. Arma tu bandeja y cotiza directo por WhatsApp.
+        </p>
+        <p class="footer-note inv-only">
           Catálogo interactivo &amp; Bóveda de inventario local. Tus ediciones se guardan automáticamente en este navegador.
         </p>
       </div>
-      <div class="footer-shortcuts">
+      <div class="footer-shortcuts inv-only">
         <span><kbd class="kbd">Ctrl+K</kbd> Buscar</span>
         <span><kbd class="kbd">M</kbd> Catálogo / Inventario</span>
         <span><kbd class="kbd">Esc</kbd> Cerrar panel</span>

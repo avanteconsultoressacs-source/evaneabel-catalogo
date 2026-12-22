@@ -629,8 +629,8 @@ a {
 
 .hero-floating-card {
   position: absolute;
-  left: -18px;
-  bottom: 24px;
+  left: -26px;
+  bottom: 14px;
   z-index: 2;
   background: var(--bg-glass-strong);
   backdrop-filter: blur(16px);
@@ -1218,6 +1218,12 @@ body[data-app-mode="inventory"] .catalog-only {
 .stock-badge.is-agotado {
   background: var(--status-out-bg);
   color: var(--status-out);
+}
+
+.stock-badge.is-pedido {
+  background: var(--bg-glass-strong);
+  color: var(--accent-bronze-deep);
+  border: 1px solid var(--border-strong);
 }
 
 .stock-dot {
@@ -2142,6 +2148,20 @@ body[data-app-mode="inventory"] .catalog-only {
 }
 
 @media (max-width: 640px) {
+  .hero-visual-wrap {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-arch-frame {
+    margin: 0 auto;
+  }
+  .hero-floating-card {
+    position: static;
+    margin-top: 14px;
+    width: 100%;
+    min-width: 0;
+    animation: none;
+  }
   .editorial-grid {
     grid-template-columns: 1fr;
     gap: 20px;

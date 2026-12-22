@@ -8,6 +8,8 @@
   var Store = global.EvaneabelStore;
   var Seed = global.EVANEABEL_SEED;
 
+  var WHATSAPP_NUMBER = ''; // Ej: '51999888777' (se deja vacío hasta confirmar número real)
+
   var state = {
     theme: 'atelier',
     appMode: 'catalog',
@@ -15,6 +17,7 @@
     category: 'all',
     itemType: 'all',
     status: 'all',
+    avail: 'all',
     search: '',
     sort: 'featured',
     selectedShades: {},
@@ -155,11 +158,26 @@
     if (persist) Store.savePrefs({ theme: state.theme });
   }
 
+  function getImmediateInventoryImages() {
+    var map = {};
+    Store.getProducts('inventory').forEach(function (invItem) {
+      if (invItem.image && Number(invItem.stock) > 0) {
+        map[invItem.image] = true;
+      }
+    });
+    return map;
+  }
+
+  function isCatalogImmediate(product, immMap) {
+    return Boolean(immMap && product && immMap[product.image]);
+  }
+
   function applyAppMode(mode, persist) {
     state.appMode = mode === 'inventory' ? 'inventory' : 'catalog';
     state.category = 'all';
     state.itemType = 'all';
     state.status = 'all';
+    state.avail = 'all';
 
     document.body.setAttribute('data-app-mode', state.appMode);
     var sw = $('mode-switch');
@@ -250,20 +268,38 @@
         : 'Todas las referencias superan el mínimo';
     }
 
-    // Hero live counters (reflect active scope)
-    if ($('hero-stat-skus')) $('hero-stat-skus').textContent = m.totalSkus;
-    if ($('hero-stat-units')) $('hero-stat-units').textContent = m.totalUnits;
-    if ($('hero-stat-health')) $('hero-stat-health').textContent = m.healthPct + '%';
+    // Hero live counters (commercial on Catalog, live vault on Inventory)
+    var immMap = getImmediateInventoryImages();
+    var catalogProds = Store.getProducts('catalog');
+    var immCount = catalogProds.filter(function (p) { return isCatalogImmediate(p, immMap); }).length;
 
+    if ($('cat-kpi-count')) $('cat-kpi-count').textContent = catalogProds.length;
+    if ($('cat-kpi-immediate')) $('cat-kpi-immediate').textContent = immCount;
+
+    var floatingKicker = $('hero-floating-kicker');
     var floatingTitle = $('hero-vault-status');
     var floatingSub = $('hero-vault-sub');
-    if (floatingTitle) {
-      floatingTitle.textContent = scope === 'inventory'
-        ? (m.productCount + ' productos · ' + m.giftCount + ' regalos')
-        : (m.alertCount > 0 ? (m.alertCount + ' alertas de reposición') : 'Atelier 100% abastecido');
-    }
-    if (floatingSub) {
-      floatingSub.textContent = m.totalUnits + ' piezas listas · ' + formatMoney(m.retailValue);
+
+    if (scope === 'catalog') {
+      if ($('hero-stat-skus')) $('hero-stat-skus').textContent = m.totalSkus;
+      if ($('hero-stat-skus-label')) $('hero-stat-skus-label').textContent = 'Fórmulas Oficiales';
+      if ($('hero-stat-units')) $('hero-stat-units').textContent = Seed.catalogCategories.length;
+      if ($('hero-stat-units-label')) $('hero-stat-units-label').textContent = 'Líneas Frezyderm';
+      if ($('hero-stat-health')) $('hero-stat-health').textContent = immCount;
+      if ($('hero-stat-health-label')) $('hero-stat-health-label').textContent = 'Entrega Inmediata';
+      if (floatingKicker) floatingKicker.textContent = 'Catálogo Oficial 2026';
+      if (floatingTitle) floatingTitle.textContent = 'Frezyderm · ' + Seed.catalogCategories.length + ' Líneas';
+      if (floatingSub) floatingSub.textContent = m.totalSkus + ' fórmulas · PVP inc. IGV (S/)';
+    } else {
+      if ($('hero-stat-skus')) $('hero-stat-skus').textContent = m.totalSkus;
+      if ($('hero-stat-skus-label')) $('hero-stat-skus-label').textContent = 'Referencias Activas';
+      if ($('hero-stat-units')) $('hero-stat-units').textContent = m.totalUnits;
+      if ($('hero-stat-units-label')) $('hero-stat-units-label').textContent = 'Piezas en Bóveda';
+      if ($('hero-stat-health')) $('hero-stat-health').textContent = m.healthPct + '%';
+      if ($('hero-stat-health-label')) $('hero-stat-health-label').textContent = 'Salud de Stock';
+      if (floatingKicker) floatingKicker.textContent = 'Bóveda en Vivo';
+      if (floatingTitle) floatingTitle.textContent = m.productCount + ' productos · ' + m.giftCount + ' regalos';
+      if (floatingSub) floatingSub.textContent = m.totalUnits + ' piezas listas · ' + formatMoney(m.retailValue);
     }
 
     renderTrayBadge();
@@ -315,17 +351,24 @@
   /* ---------------- FILTER & SORT ---------------- */
   function getFilteredProducts() {
     var products = Store.getProducts(state.appMode);
+    var immMap = state.appMode === 'catalog' ? getImmediateInventoryImages() : null;
     var q = state.search.trim().toLowerCase();
 
     var filtered = products.filter(function (p) {
       if (state.category !== 'all' && p.category !== state.category) return false;
       if (state.appMode === 'inventory' && state.itemType !== 'all' && p.itemType !== state.itemType) return false;
 
-      var st = Store.getStockStatus(p);
-      if (state.status === 'disponible' && st !== 'disponible') return false;
-      if (state.status === 'bajo' && st !== 'bajo') return false;
-      if (state.status === 'agotado' && st !== 'agotado') return false;
-      if (state.status === 'alertas' && st === 'disponible') return false;
+      if (state.appMode === 'catalog') {
+        var isImm = isCatalogImmediate(p, immMap);
+        if (state.avail === 'inmediata' && !isImm) return false;
+        if (state.avail === 'pedido' && isImm) return false;
+      } else {
+        var st = Store.getStockStatus(p);
+        if (state.status === 'disponible' && st !== 'disponible') return false;
+        if (state.status === 'bajo' && st !== 'bajo') return false;
+        if (state.status === 'agotado' && st !== 'agotado') return false;
+        if (state.status === 'alertas' && st === 'disponible') return false;
+      }
 
       if (q) {
         var haystack = [
@@ -379,6 +422,10 @@
       btn.classList.toggle('is-active', btn.getAttribute('data-status') === state.status);
     });
 
+    document.querySelectorAll('[data-avail]').forEach(function (btn) {
+      btn.classList.toggle('is-active', btn.getAttribute('data-avail') === state.avail);
+    });
+
     document.querySelectorAll('[data-item-type]').forEach(function (btn) {
       btn.classList.toggle('is-active', btn.getAttribute('data-item-type') === state.itemType);
     });
@@ -409,11 +456,16 @@
 
   function renderEditorialGrid(container, list) {
     var isInv = state.appMode === 'inventory';
+    var immMap = isInv ? null : getImmediateInventoryImages();
     var html = '<div class="editorial-grid">' + list.map(function (p, index) {
       var st = Store.getStockStatus(p);
-      var stLabel = st === 'agotado'
-        ? 'Agotado'
-        : (st === 'bajo' ? ('Bajo · ' + p.stock) : (p.stock + ' uds'));
+      var isImm = !isInv && isCatalogImmediate(p, immMap);
+      var badgeCls = isInv ? ('is-' + st) : (isImm ? 'is-disponible' : 'is-pedido');
+      var stLabel = isInv
+        ? (st === 'agotado'
+            ? 'Agotado'
+            : (st === 'bajo' ? ('Bajo · ' + p.stock) : (p.stock + ' uds')))
+        : (isImm ? 'Entrega inmediata' : 'Bajo pedido');
 
       var selectedShade = state.selectedShades[p.id] || (p.shades[0] ? p.shades[0].name : '');
       var marginPct = p.price > 0 ? Math.round(((p.price - p.cost) / p.price) * 100) : 0;
@@ -479,7 +531,7 @@
           '<div class="card-sheen" aria-hidden="true"></div>' +
           '<div class="card-top-badges">' +
             badgeHtml +
-            '<span class="stock-badge is-' + st + ' tabular"><span class="stock-dot"></span>' + escapeHtml(stLabel) + '</span>' +
+            '<span class="stock-badge ' + badgeCls + ' tabular"><span class="stock-dot"></span>' + escapeHtml(stLabel) + '</span>' +
           '</div>' +
           '<div class="card-hover-bar" onclick="event.stopPropagation()">' + hoverActionsHtml + '</div>' +
         '</div>' +
@@ -507,9 +559,12 @@
 
   function renderVaultTable(container, list) {
     var isInv = state.appMode === 'inventory';
+    var immMap = isInv ? null : getImmediateInventoryImages();
     var rows = list.map(function (p) {
       var st = Store.getStockStatus(p);
-      var stLabel = Store.getStockLabel(st);
+      var isImm = !isInv && isCatalogImmediate(p, immMap);
+      var stLabel = isInv ? Store.getStockLabel(st) : (isImm ? 'Entrega inmediata' : 'Bajo pedido');
+      var stBadgeCls = isInv ? ('is-' + st) : (isImm ? 'is-disponible' : 'is-pedido');
       var pct = Math.min(100, Math.round((p.stock / Math.max(p.maxStock, p.minStock * 2, 1)) * 100));
       var marginPct = p.price > 0 ? Math.round(((p.price - p.cost) / p.price) * 100) : 0;
       var isGift = p.itemType === 'regalo';
@@ -553,12 +608,14 @@
                   '<span class="stepper-val tabular">' + p.stock + '</span>' +
                   '<button type="button" class="stepper-btn" data-action="stock-step" data-id="' + escapeHtml(p.id) + '" data-delta="1">+</button>' +
                 '</div>'
-              : '<strong class="tabular">' + p.stock + ' uds</strong>'
+              : '<span class="stock-badge ' + stBadgeCls + '"><span class="stock-dot"></span>' + escapeHtml(stLabel) + '</span>'
             ) +
           '</div>' +
-          '<div class="vault-stock-meter" title="Mínimo alerta: ' + p.minStock + ' uds">' +
-            '<div class="vault-stock-fill is-' + st + '" style="width:' + pct + '%;"></div>' +
-          '</div>' +
+          (isInv
+            ? '<div class="vault-stock-meter" title="Mínimo alerta: ' + p.minStock + ' uds">' +
+                '<div class="vault-stock-fill is-' + st + '" style="width:' + pct + '%;"></div>' +
+              '</div>'
+            : '') +
         '</td>' +
         '<td data-label="Estado">' +
           '<span class="stock-badge is-' + st + '"><span class="stock-dot"></span>' + escapeHtml(stLabel) + '</span>' +
@@ -619,8 +676,12 @@
     if (!p) return;
     state.activeDetailId = p.id;
 
+    var isInv = state.appMode === 'inventory';
     var st = Store.getStockStatus(p);
     var stLabel = Store.getStockLabel(st);
+    var isImm = !isInv && isCatalogImmediate(p, getImmediateInventoryImages());
+    var heroBadgeCls = isInv ? ('is-' + st) : (isImm ? 'is-disponible' : 'is-pedido');
+    var heroBadgeText = isInv ? (stLabel + ' · ' + p.stock + ' uds') : (isImm ? 'Entrega inmediata' : 'Bajo pedido');
     var selectedShade = state.selectedShades[p.id] || (p.shades[0] ? p.shades[0].name : '');
     var marginPct = p.price > 0 ? Math.round(((p.price - p.cost) / p.price) * 100) : 0;
     var isGift = p.itemType === 'regalo';
@@ -649,12 +710,34 @@
         '</div>'
       : '';
 
+    var ledgerHtml = isInv
+      ? ('<div class="ledger-box">' +
+          '<div class="detail-block-title" style="margin-bottom:12px;">Trazabilidad &amp; Bóveda</div>' +
+          '<div class="ledger-grid">' +
+            '<div><span class="ledger-item-label">Stock Disponible</span><span class="ledger-item-val tabular">' + p.stock + ' unidades (mín. ' + p.minStock + ')</span></div>' +
+            '<div><span class="ledger-item-label">Ubicación</span><span class="ledger-item-val">' + escapeHtml(p.location) + '</span></div>' +
+            '<div><span class="ledger-item-label">Lote / Caducidad</span><span class="ledger-item-val tabular">' + escapeHtml(p.batch) + ' · ' + escapeHtml(p.expiry) + '</span></div>' +
+            '<div><span class="ledger-item-label">' + (isGift && p.price <= 0 ? 'Costo Interno' : 'Costo / Margen') + '</span><span class="ledger-item-val tabular">' +
+              (isGift && p.price <= 0 ? formatMoney(p.cost) : (formatMoney(p.cost) + ' (' + marginPct + '%)')) +
+            '</span></div>' +
+          '</div>' +
+          '<div class="detail-block-title" style="margin-bottom:6px;">Ajuste Rápido de Inventario</div>' +
+          '<div class="quick-adjust-row">' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-action="detail-stock" data-id="' + escapeHtml(p.id) + '" data-delta="-5" ' + (p.stock <= 0 ? 'disabled' : '') + '>−5</button>' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-action="detail-stock" data-id="' + escapeHtml(p.id) + '" data-delta="-1" ' + (p.stock <= 0 ? 'disabled' : '') + '>−1</button>' +
+            '<button type="button" class="btn btn-secondary btn-sm" data-action="detail-stock" data-id="' + escapeHtml(p.id) + '" data-delta="1">+1</button>' +
+            '<button type="button" class="btn btn-secondary btn-sm" data-action="detail-stock" data-id="' + escapeHtml(p.id) + '" data-delta="5">+5</button>' +
+            '<button type="button" class="btn btn-primary btn-sm" data-action="detail-stock" data-id="' + escapeHtml(p.id) + '" data-delta="10">+10 Reponer</button>' +
+          '</div>' +
+        '</div>')
+      : '';
+
     var bodyHtml =
       '<div class="detail-hero">' +
         '<img src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(p.name) + '" />' +
         '<div class="card-top-badges">' +
           (badgeText ? '<span class="editorial-tag' + (isGift ? ' is-gift' : '') + '">' + escapeHtml(badgeText) + '</span>' : '<span></span>') +
-          '<span class="stock-badge is-' + st + '"><span class="stock-dot"></span>' + escapeHtml(stLabel) + ' · ' + p.stock + ' uds</span>' +
+          '<span class="stock-badge ' + heroBadgeCls + '"><span class="stock-dot"></span>' + escapeHtml(heroBadgeText) + '</span>' +
         '</div>' +
       '</div>' +
       '<div class="detail-sku">' + escapeHtml(p.sku) + ' · ' + escapeHtml(p.category) + ' · ' + escapeHtml(p.volume) + '</div>' +
@@ -676,33 +759,18 @@
             '<p style="margin:0;font-size:0.88rem;color:var(--ink-secondary);line-height:1.65;">' + escapeHtml(p.ritual) + '</p>' +
           '</div>'
         : '') +
-      '<div class="ledger-box">' +
-        '<div class="detail-block-title" style="margin-bottom:12px;">Trazabilidad &amp; Bóveda</div>' +
-        '<div class="ledger-grid">' +
-          '<div><span class="ledger-item-label">Stock Disponible</span><span class="ledger-item-val tabular">' + p.stock + ' unidades (mín. ' + p.minStock + ')</span></div>' +
-          '<div><span class="ledger-item-label">Ubicación</span><span class="ledger-item-val">' + escapeHtml(p.location) + '</span></div>' +
-          '<div><span class="ledger-item-label">Lote / Caducidad</span><span class="ledger-item-val tabular">' + escapeHtml(p.batch) + ' · ' + escapeHtml(p.expiry) + '</span></div>' +
-          '<div><span class="ledger-item-label">' + (isGift && p.price <= 0 ? 'Costo Interno' : 'Costo / Margen') + '</span><span class="ledger-item-val tabular">' +
-            (isGift && p.price <= 0 ? formatMoney(p.cost) : (formatMoney(p.cost) + ' (' + marginPct + '%)')) +
-          '</span></div>' +
-        '</div>' +
-        '<div class="detail-block-title" style="margin-bottom:6px;">Ajuste Rápido de Inventario</div>' +
-        '<div class="quick-adjust-row">' +
-          '<button type="button" class="btn btn-ghost btn-sm" data-action="detail-stock" data-id="' + escapeHtml(p.id) + '" data-delta="-5" ' + (p.stock <= 0 ? 'disabled' : '') + '>−5</button>' +
-          '<button type="button" class="btn btn-ghost btn-sm" data-action="detail-stock" data-id="' + escapeHtml(p.id) + '" data-delta="-1" ' + (p.stock <= 0 ? 'disabled' : '') + '>−1</button>' +
-          '<button type="button" class="btn btn-secondary btn-sm" data-action="detail-stock" data-id="' + escapeHtml(p.id) + '" data-delta="1">+1</button>' +
-          '<button type="button" class="btn btn-secondary btn-sm" data-action="detail-stock" data-id="' + escapeHtml(p.id) + '" data-delta="5">+5</button>' +
-          '<button type="button" class="btn btn-primary btn-sm" data-action="detail-stock" data-id="' + escapeHtml(p.id) + '" data-delta="10">+10 Reponer</button>' +
-        '</div>' +
-      '</div>';
+      ledgerHtml;
 
-    var footerHtml =
-      '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;">' +
-        '<button type="button" class="btn btn-secondary" data-action="edit-from-detail" data-id="' + escapeHtml(p.id) + '">Editar Ficha</button>' +
-        '<button type="button" class="btn btn-primary" data-action="add-tray-detail" data-id="' + escapeHtml(p.id) + '" ' + (p.stock <= 0 ? 'disabled style="opacity:.45;cursor:not-allowed;"' : '') + '>' +
+    var footerHtml = isInv
+      ? ('<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;">' +
+          '<button type="button" class="btn btn-secondary" data-action="edit-from-detail" data-id="' + escapeHtml(p.id) + '">Editar Ficha</button>' +
+          '<button type="button" class="btn btn-primary" data-action="add-tray-detail" data-id="' + escapeHtml(p.id) + '" ' + (p.stock <= 0 ? 'disabled style="opacity:.45;cursor:not-allowed;"' : '') + '>' +
+            (p.stock <= 0 ? 'Temporalmente Agotado' : ('Añadir a Bandeja · ' + formatDisplayPrice(p))) +
+          '</button>' +
+        '</div>')
+      : ('<button type="button" class="btn btn-primary" style="width:100%;" data-action="add-tray-detail" data-id="' + escapeHtml(p.id) + '" ' + (p.stock <= 0 ? 'disabled style="opacity:.45;cursor:not-allowed;"' : '') + '>' +
           (p.stock <= 0 ? 'Temporalmente Agotado' : ('Añadir a Bandeja · ' + formatDisplayPrice(p))) +
-        '</button>' +
-      '</div>';
+        '</button>');
 
     $('detail-drawer-body').innerHTML = bodyHtml;
     $('detail-drawer-footer').innerHTML = footerHtml;
@@ -757,33 +825,46 @@
       '</div>';
     }).join('');
 
+    var isInv = state.appMode === 'inventory';
     body.innerHTML = itemsHtml +
       '<div style="margin-top:16px;">' +
-        '<label for="tray-client-note" class="field-label">Nota / Cliente (Opcional para despacho)</label>' +
-        '<input id="tray-client-note" type="text" class="field-input" placeholder="Ej. Clienta Sofía M. — Boutique Lima" />' +
+        '<label for="tray-client-note" class="field-label">' + (isInv ? 'Nota / Cliente (Opcional para despacho)' : 'Nombre / Distrito (Opcional para tu consulta)') + '</label>' +
+        '<input id="tray-client-note" type="text" class="field-input" placeholder="' + (isInv ? 'Ej. Clienta Sofía M. — Boutique Lima' : 'Ej. Tu nombre y distrito (opcional)') + '" />' +
       '</div>';
 
-    footer.innerHTML =
-      '<div class="tray-summary-row">' +
-        '<span style="font-size:0.85rem;color:var(--ink-secondary);">Total selección (' + totalQty + ' piezas)</span>' +
-        '<span class="tray-total tabular">' + formatMoney(subtotal) + '</span>' +
-      '</div>' +
-      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">' +
-        '<button type="button" id="btn-copy-wa" class="btn btn-secondary btn-sm">Copiar WhatsApp</button>' +
-        '<button type="button" id="btn-print-tray" class="btn btn-ghost btn-sm">Imprimir / PDF</button>' +
-      '</div>' +
-      '<div style="display:flex;gap:8px;">' +
-        '<button type="button" id="btn-clear-tray" class="btn btn-ghost btn-sm">Vaciar</button>' +
-        '<button type="button" id="btn-confirm-dispatch" class="btn btn-primary" style="flex:1;">Confirmar Salida de Stock</button>' +
-      '</div>';
+    footer.innerHTML = isInv
+      ? ('<div class="tray-summary-row">' +
+          '<span style="font-size:0.85rem;color:var(--ink-secondary);">Total selección (' + totalQty + ' piezas)</span>' +
+          '<span class="tray-total tabular">' + formatMoney(subtotal) + '</span>' +
+        '</div>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">' +
+          '<button type="button" id="btn-copy-wa" class="btn btn-secondary btn-sm">Copiar WhatsApp</button>' +
+          '<button type="button" id="btn-print-tray" class="btn btn-ghost btn-sm">Imprimir / PDF</button>' +
+        '</div>' +
+        '<div style="display:flex;gap:8px;">' +
+          '<button type="button" id="btn-clear-tray" class="btn btn-ghost btn-sm">Vaciar</button>' +
+          '<button type="button" id="btn-confirm-dispatch" class="btn btn-primary" style="flex:1;">Confirmar Salida de Stock</button>' +
+        '</div>')
+      : ('<div class="tray-summary-row">' +
+          '<span style="font-size:0.85rem;color:var(--ink-secondary);">Total estimado (' + totalQty + ' piezas)</span>' +
+          '<span class="tray-total tabular">' + formatMoney(subtotal) + '</span>' +
+        '</div>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">' +
+          '<button type="button" id="btn-copy-wa" class="btn btn-secondary btn-sm">Copiar texto</button>' +
+          '<button type="button" id="btn-print-tray" class="btn btn-ghost btn-sm">Imprimir / PDF</button>' +
+        '</div>' +
+        '<div style="display:flex;gap:8px;">' +
+          '<button type="button" id="btn-clear-tray" class="btn btn-ghost btn-sm">Vaciar</button>' +
+          '<button type="button" id="btn-send-wa" class="btn btn-primary" style="flex:1;">Enviar por WhatsApp</button>' +
+        '</div>');
 
     openDrawer('tray-drawer');
   }
 
-  function copyTrayForWhatsApp() {
+  function buildWhatsAppText() {
     var tray = Store.getTray();
-    if (!tray.length) return;
-    var lines = ['✨ *Evaneabel Beauty Cosmetic — Selección Atelier*', ''];
+    if (!tray.length) return '';
+    var lines = ['✨ *Evaneabel Beauty Cosmetic — Pedido / Consulta*', ''];
     var total = 0;
     tray.forEach(function (it, idx) {
       var p = Store.getProductById(it.productId);
@@ -796,10 +877,19 @@
         lines.push((idx + 1) + '. *' + p.name + '*' + (it.shade ? ' (' + it.shade + ')' : '') + ' — ' + it.qty + ' × ' + formatMoney(p.price) + ' = ' + formatMoney(sub));
       }
     });
+    var noteEl = $('tray-client-note');
+    var note = noteEl ? noteEl.value.trim() : '';
     lines.push('');
     lines.push('*Total estimado:* ' + formatMoney(total));
+    if (note) {
+      lines.push('*Cliente / Nota:* ' + note);
+    }
+    return lines.join('\n');
+  }
 
-    var text = lines.join('\n');
+  function copyTrayForWhatsApp() {
+    var text = buildWhatsAppText();
+    if (!text) return;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () {
         showToast('Resumen en Soles copiado listo para WhatsApp.');
@@ -809,6 +899,18 @@
     } else {
       showToast('Copiado no soportado por este navegador.', true);
     }
+  }
+
+  function openWhatsAppQuote() {
+    var text = buildWhatsAppText();
+    if (!text) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(function () {});
+    }
+    var base = WHATSAPP_NUMBER ? ('https://wa.me/' + WHATSAPP_NUMBER.replace(/\D/g, '')) : 'https://wa.me/';
+    var url = base + '?text=' + encodeURIComponent(text);
+    global.open(url, '_blank', 'noopener,noreferrer');
+    showToast(WHATSAPP_NUMBER ? 'Abriendo chat de WhatsApp con tu selección.' : 'Abriendo WhatsApp con tu resumen listo (añade tu número cuando desees).');
   }
 
   /* ---------------- DRAWER: BITÁCORA ---------------- */
@@ -937,6 +1039,7 @@
     state.category = 'all';
     state.itemType = 'all';
     state.status = 'all';
+    state.avail = 'all';
     state.search = '';
     var input = $('search-input');
     if (input) input.value = '';
@@ -1008,6 +1111,28 @@
         state.itemType = btn.getAttribute('data-item-type');
         renderCatalog();
       });
+    }
+
+    if ($('catalog-avail-pills')) {
+      $('catalog-avail-pills').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-avail]');
+        if (!btn) return;
+        state.avail = btn.getAttribute('data-avail');
+        renderCatalog();
+      });
+    }
+
+    if ($('cat-kpi-immediate-btn')) {
+      $('cat-kpi-immediate-btn').addEventListener('click', function () {
+        state.avail = state.avail === 'inmediata' ? 'all' : 'inmediata';
+        renderCatalog();
+        var catSec = $('catalogo');
+        if (catSec) catSec.scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+
+    if ($('cat-kpi-tray-btn')) {
+      $('cat-kpi-tray-btn').addEventListener('click', openTrayDrawer);
     }
 
     if ($('status-pills')) {
@@ -1169,6 +1294,8 @@
 
       if (e.target.closest('#btn-copy-wa')) {
         copyTrayForWhatsApp();
+      } else if (e.target.closest('#btn-send-wa')) {
+        openWhatsAppQuote();
       } else if (e.target.closest('#btn-print-tray')) {
         if ($('print-date')) $('print-date').textContent = new Date().toLocaleDateString('es-ES', { dateStyle: 'long' });
         global.print();
