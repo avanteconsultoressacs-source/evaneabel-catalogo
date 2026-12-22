@@ -14,7 +14,7 @@
     SEED_VER: 'evaneabel_seed_ver_v1'
   };
 
-  var CURRENT_SEED_VERSION = '2026.4';
+  var CURRENT_SEED_VERSION = '2026.5';
 
   function clone(obj) {
     return JSON.parse(JSON.stringify(obj));
