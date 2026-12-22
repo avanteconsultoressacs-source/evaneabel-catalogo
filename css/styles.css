@@ -889,17 +889,24 @@ body[data-app-mode="inventory"] .catalog-only {
 
 .toolbar-grid {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
 }
 
 .filter-pills {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 7px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 2px;
+}
+
+.filter-pills::-webkit-scrollbar {
+  display: none;
 }
 
 .pill-btn {
@@ -914,6 +921,8 @@ body[data-app-mode="inventory"] .catalog-only {
   font-weight: 500;
   color: var(--ink-secondary);
   transition: all 0.25s var(--ease);
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .pill-btn:hover {
@@ -936,6 +945,7 @@ body[data-app-mode="inventory"] .catalog-only {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 10px;
 }
 
@@ -943,7 +953,9 @@ body[data-app-mode="inventory"] .catalog-only {
   position: relative;
   display: flex;
   align-items: center;
-  min-width: 240px;
+  flex: 1 1 260px;
+  max-width: 460px;
+  min-width: 220px;
 }
 
 .search-box svg {

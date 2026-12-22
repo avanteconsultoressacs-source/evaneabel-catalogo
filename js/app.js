@@ -517,7 +517,7 @@
       return '<tr>' +
         '<td>' +
           '<div class="vault-prod-cell">' +
-            '<img src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(p.name) + '" class="vault-thumb" data-action="open-detail" data-id="' + escapeHtml(p.id) + '" />' +
+            '<img src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(p.name) + '" class="vault-thumb" loading="lazy" data-action="open-detail" data-id="' + escapeHtml(p.id) + '" />' +
             '<div>' +
               '<div class="vault-name" data-action="open-detail" data-id="' + escapeHtml(p.id) + '">' +
                 escapeHtml(p.name) +
@@ -894,14 +894,14 @@
       renderPresetGallery(p.image);
     } else {
       var defaultScope = state.appMode === 'inventory' ? 'inventory' : 'catalog';
-      var defaultCat = defaultScope === 'inventory' ? 'Sérums' : 'Cuidado Facial';
-      var defaultImg = defaultScope === 'inventory' ? 'assets/images/inv-demakeup.jpg' : 'assets/images/prod-serum.jpg';
+      var defaultCat = defaultScope === 'inventory' ? 'Sérums' : (Seed.catalogCategories[0] || 'Protección');
+      var defaultImg = defaultScope === 'inventory' ? 'assets/images/inv-demakeup.jpg' : 'assets/images/cat-velvet-face-cream.jpg';
       $('f-id').value = '';
       $('f-scope').value = defaultScope;
       $('f-itemType').value = 'producto';
       populateModalCategories(defaultScope, defaultCat);
       $('f-sku').value = Store.generateSku(defaultCat, 'producto');
-      $('f-collection').value = defaultScope === 'inventory' ? 'Frezyderm Derma' : 'Atelier Lumière';
+      $('f-collection').value = 'Frezyderm Derma';
       $('f-volume').value = '30 ml';
       $('f-price').value = '149';
       $('f-cost').value = '88';

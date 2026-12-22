@@ -14,7 +14,7 @@
     SEED_VER: 'evaneabel_seed_ver_v1'
   };
 
-  var CURRENT_SEED_VERSION = '2026.5';
+  var CURRENT_SEED_VERSION = '2026.6';
 
   function clone(obj) {
     return JSON.parse(JSON.stringify(obj));
@@ -75,7 +75,7 @@
       itemType: itemType,
       name: String(raw.name || 'Fórmula sin título').trim(),
       subtitle: String(raw.subtitle || '').trim(),
-      category: String(raw.category || (scope === 'inventory' ? 'Sérums' : 'Cuidado Facial')).trim(),
+      category: String(raw.category || (scope === 'inventory' ? 'Sérums' : 'Protección')).trim(),
       collection: String(raw.collection || 'Atelier Botánico').trim(),
       volume: String(raw.volume || '30 ml').trim(),
       price: Number(price.toFixed(2)),
@@ -88,7 +88,7 @@
       location: String(raw.location || 'Bóveda A-01').trim(),
       badge: String(raw.badge || '').trim(),
       featured: Boolean(raw.featured),
-      image: String(raw.image || (itemType === 'regalo' ? 'assets/images/inv-gift-roller.jpg' : 'assets/images/prod-serum.jpg')).trim(),
+      image: String(raw.image || (itemType === 'regalo' ? 'assets/images/inv-gift-roller.jpg' : (scope === 'inventory' ? 'assets/images/inv-demakeup.jpg' : 'assets/images/cat-velvet-face-cream.jpg'))).trim(),
       shades: Array.isArray(raw.shades) ? raw.shades.filter(function (s) { return s && s.name; }) : [],
       description: String(raw.description || '').trim(),
       ingredients: Array.isArray(raw.ingredients)
@@ -510,6 +510,17 @@
       }
 
       var prefixes = {
+        'Protección': 'PRO',
+        'Acné': 'ACN',
+        'Anti Edad': 'AED',
+        'Anti Edad Ojos': 'OJO',
+        'Limpiadores': 'LIM',
+        'Hidratantes': 'HID',
+        'Velvet Colors': 'VEL',
+        'Capilares': 'CAP',
+        'Despigmentantes': 'DES',
+        'Bebé': 'BEB',
+        'Diamond': 'DIA',
         'Cuidado Facial': 'FAC',
         'Labios & Color': 'COL',
         'Brumas & Tónicos': 'BRU',
