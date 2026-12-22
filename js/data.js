@@ -67,7 +67,7 @@
     { label: 'Diamond Velvet Anti-Wrinkle', path: 'assets/images/cat-diamond-antiwrinkle.jpg' },
     { label: 'Diamond Velvet Moisturizing', path: 'assets/images/cat-diamond-moisturizing.jpg' },
     { label: 'Diamond Wrinkle Fighter', path: 'assets/images/cat-diamond-wrinkle-fighter.jpg' },
-    { label: 'Cofre Atelier', path: 'assets/images/hero-editorial.jpg' }
+    { label: 'Trío Estrella Frezyderm', path: 'assets/images/hero-editorial.jpg' }
   ];
 
   var CATALOG_CATEGORIES = [
