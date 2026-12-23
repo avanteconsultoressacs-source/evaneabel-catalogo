@@ -127,6 +127,7 @@
         theme: 'atelier',
         appMode: 'catalog',
         viewMode: 'editorial',
+        snow: false,
         currency: 'PEN'
       };
       var saved = safeParse(global.localStorage.getItem(KEYS.PREFS), {});

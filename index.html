@@ -13,6 +13,9 @@
 </head>
 <body data-app-mode="catalog">
 
+  <!-- Lienzo de Nieve Invernal Quiet Luxury -->
+  <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+
   <!-- Preloader Editorial -->
   <div id="preloader" class="preloader" aria-hidden="true">
     <img src="assets/images/logo-emblem.png" alt="" class="preloader-emblem logo-light-only" />
@@ -58,6 +61,13 @@
         <button type="button" id="btn-toggle-theme" class="icon-btn" title="Alternar ambiente Atelier / Nocturne" aria-label="Cambiar tema visual">
           <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
           <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="display:none;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        </button>
+
+        <button type="button" id="btn-toggle-snow" class="icon-btn snow-btn" title="Activar efecto nieve" aria-label="Activar efecto nieve" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M4.93 7l14.14 10M19.07 7 4.93 17"/>
+            <path d="m9.5 4.5 2.5 2 2.5-2M9.5 19.5l2.5-2 2.5 2M4.5 10.5l2.5-.5-.5-2.5M19.5 13.5l-2.5.5.5 2.5M19.5 10.5l-2.5-.5.5-2.5M4.5 13.5l2.5.5-.5 2.5"/>
+          </svg>
         </button>
 
         <button type="button" id="btn-open-logs" class="icon-btn inv-only" title="Bitácora de movimientos" aria-label="Abrir bitácora de movimientos">
@@ -568,6 +578,7 @@
 
   <script defer src="js/data.js"></script>
   <script defer src="js/store.js"></script>
+  <script defer src="js/snow.js"></script>
   <script defer src="js/app.js"></script>
 </body>
 </html>

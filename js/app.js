@@ -14,6 +14,7 @@
     theme: 'atelier',
     appMode: 'catalog',
     viewMode: 'editorial',
+    snow: false,
     category: 'all',
     itemType: 'all',
     status: 'all',
@@ -155,7 +156,25 @@
       moon.style.display = state.theme === 'atelier' ? 'block' : 'none';
       sun.style.display = state.theme === 'nocturne' ? 'block' : 'none';
     }
+    if (global.EvaneabelSnow) global.EvaneabelSnow.setTheme(state.theme);
     if (persist) Store.savePrefs({ theme: state.theme });
+  }
+
+  function applySnow(enabled, persist) {
+    state.snow = Boolean(enabled);
+    var btn = $('btn-toggle-snow');
+    if (btn) {
+      btn.classList.toggle('is-active', state.snow);
+      btn.setAttribute('aria-pressed', state.snow ? 'true' : 'false');
+      var label = state.snow ? 'Desactivar efecto nieve' : 'Activar efecto nieve';
+      btn.setAttribute('title', label);
+      btn.setAttribute('aria-label', label);
+    }
+    if (global.EvaneabelSnow) {
+      global.EvaneabelSnow.setTheme(state.theme);
+      global.EvaneabelSnow.setActive(state.snow);
+    }
+    if (persist) Store.savePrefs({ snow: state.snow });
   }
 
   function getImmediateInventoryImages() {
@@ -1095,6 +1114,13 @@
       });
     }
 
+    if ($('btn-toggle-snow')) {
+      $('btn-toggle-snow').addEventListener('click', function () {
+        applySnow(!state.snow, true);
+        showToast(state.snow ? 'Efecto nieve invernal activado.' : 'Efecto nieve desactivado.');
+      });
+    }
+
     if ($('category-pills')) {
       $('category-pills').addEventListener('click', function (e) {
         var btn = e.target.closest('[data-cat]');
@@ -1531,6 +1557,7 @@
     var prefs = Store.getPrefs();
 
     applyTheme(prefs.theme, false);
+    applySnow(Boolean(prefs.snow), false);
     state.appMode = prefs.appMode === 'inventory' ? 'inventory' : 'catalog';
     state.viewMode = prefs.viewMode === 'vault' ? 'vault' : 'editorial';
 
